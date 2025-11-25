@@ -1,0 +1,74 @@
+<?php
+
+include_once ("models/DB.php");
+include_once ("KontrakModel.php");
+
+class TabelPembalap extends DB implements KontrakModel {
+
+    // Konstruktor untuk inisialisasi database
+    public function __construct($host, $db_name, $username, $password) {
+        parent::__construct($host, $db_name, $username, $password);
+    }
+
+    // Method untuk mendapatkan semua pembalap
+    public function getAllPembalap(): array {
+        $query = "SELECT * FROM pembalap";
+        $this->executeQuery($query);
+        return $this->getAllResult();
+        // isi mas
+    }
+
+    // Method untuk mendapatkan pembalap berdasarkan ID
+    public function getPembalapById($id): ?array {
+        $this->executeQuery("SELECT * FROM pembalap WHERE id = :id", ['id' => $id]);
+        $result = $this->getAllResult();
+        return $result[0] ?? null;
+        // ini juga isi mas
+    }
+
+    // implementasikan metode CRUD di bawah ini sesuai kebutuhan
+
+    public function addPembalap($nama, $tim, $negara, $poinMusim, $jumlahMenang): void {
+        $query = "INSERT INTO pembalap (nama, tim, negara, poinMusim, jumlahMenang) 
+                  VALUES (:nama, :tim, :negara, :poinMusim, :jumlahMenang)";
+
+        $params = [
+            'nama' => $nama,
+            'tim' => $tim,
+            'negara' => $negara,
+            'poinMusim' => $poinMusim,
+            'jumlahMenang' => $jumlahMenang
+        ];
+
+        $this->executeQuery($query, $params);
+        // ini isi ga ya mas 
+    }
+    
+    public function updatePembalap($id, $nama, $tim, $negara, $poinMusim, $jumlahMenang): void {
+        $query = "UPDATE pembalap 
+                  SET nama = :nama, tim = :tim, negara = :negara, 
+                      poinMusim = :poinMusim, jumlahMenang = :jumlahMenang 
+                  WHERE id = :id";
+        
+        $params = [
+            'id' => $id,
+            'nama' => $nama,
+            'tim' => $tim,
+            'negara' => $negara,
+            'poinMusim' => $poinMusim,
+            'jumlahMenang' => $jumlahMenang
+        ];
+
+        $this->executeQuery($query, $params);
+        // hayo isi ga
+    }
+    
+    public function deletePembalap($id): void {
+        error_log("Hapus Pembalap ID: " . $id);
+        $query = "DELETE FROM pembalap WHERE id=:id";
+        $this->executeQuery($query, ['id'=>$id]);
+    }
+
+}
+
+?>

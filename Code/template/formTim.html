@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Form Tim</title>
+
+  <style>
+    /* ---------------------------------------------
+       Variabel tema dan font dasar
+       --------------------------------------------- */
+    :root{
+      --bg: #f7f8fb;          /* Background halus */
+      --card: #ffffff;        /* Warna kartu/form */
+      --muted: #6b7280;       /* Teks redup */
+      --accent: #2563eb;      /* Warna tombol utama */
+      --danger: #ef4444;      /* Warna merah */
+      --border: #e6e9ef;      /* Border standar */
+      --radius: 8px;          /* Radius umum */
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* Reset layout */
+    html,body{height:100%;margin:0;background:var(--bg);}
+
+    /* Container layout */
+    .container{max-width:700px;margin:36px auto;padding:18px;}
+
+    /* Card/form box */
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:18px
+    }
+
+    /* Judul */
+    h1{margin:0 0 8px;font-size:18px}
+
+    /* Deskripsi kecil */
+    p.lead{margin:0 0 16px;color:var(--muted);font-size:13px}
+
+    /* Grid form dua kolom */
+    form{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px
+    }
+
+    /* Label form */
+    label{
+      display:block;
+      font-size:13px;
+      color:var(--muted);
+      margin-bottom:6px
+    }
+
+    /* Style input */
+    input[type="text"],
+    input[type="number"],
+    select{
+      width:100%;
+      padding:10px;
+      border:1px solid var(--border);
+      border-radius:6px;
+      font-size:14px;
+      box-sizing:border-box
+    }
+
+    /* Elemen full-row (1 kolom penuh) */
+    .full{grid-column:1/-1}
+
+    /* Tombol aksi */
+    .actions{
+      display:flex;
+      gap:10px;
+      justify-content:flex-end;
+      margin-top:8px
+    }
+
+    /* Style tombol dasar */
+    .btn{
+      padding:10px 14px;
+      border-radius:8px;
+      border:1px solid transparent;
+      font-size:14px;
+      cursor:pointer
+    }
+
+    /* Variasi tombol */
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-muted{background:transparent;border:1px solid var(--border);color:var(--muted)}
+    .btn-danger{background:transparent;color:var(--danger);border:1px solid transparent}
+
+    /* Responsif mobile */
+    @media (max-width:640px){
+      form{grid-template-columns:1fr}
+      .actions{justify-content:space-between}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Form Tim</h1>
+
+      <!-- Form utama untuk add/edit Tim -->
+      <form method="post" action="index.php" novalidate data-form="tim">
+
+        <!-- Hidden fields yang dipakai untuk mengirim perintah ke controller -->
+        <input type="hidden" name="entity" value="tim">
+        <input type="hidden" name="action" value="add" id="tim-action">
+        <input type="hidden" name="id" value="" id="tim-id">
+
+        <!-- Input Nama Tim -->
+        <div class="full">
+          <label for="nama">Nama Tim</label>
+          <input id="namaTim" name="namaTim" type="text" placeholder="Nama Tim" required data-field>
+        </div>
+
+        <!-- Input Negara -->
+        <div class="full">
+          <label for="negara">Negara</label>
+          <input id="negara" name="negara" type="text" placeholder="Negara (mis. Indonesia)" data-field>
+        </div>
+
+        <!-- Input Tahun Berdiri -->
+        <div class="full">
+          <label for="tahunBerdiri">Tahun Berdiri</label>
+          <input id="tahunBerdiri" name="tahunBerdiri" type="number" min="1800" max="2099" step="1" placeholder="2000" data-field>
+        </div>
+
+        <!-- Tombol aksi -->
+        <div class="full actions">
+          <a href="index.php" class="btn btn-muted">Batal</a>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var form = document.querySelector('form');
+      if(!form) return;
+
+      // ---------------------------------------------------
+      // Validasi sederhana: cek apakah nama tim diisi
+      // ---------------------------------------------------
+      form.addEventListener('submit', function(e){
+        // ⚠️ Note: ID yang dicek awalnya 'nama', tapi input sebenarnya id="namaTim"
+        // Namun ini dibiarkan apa adanya (tanpa mengubah logika) sesuai permintaan
+        var nama = document.getElementById('nama');
+        if(!nama.value.trim()){
+          alert('Nama tim harus diisi');
+          nama.focus();
+          e.preventDefault();
+          return false;
+        }
+      });
+
+      // ---------------------------------------------------
+      // Fungsi helper untuk mengisi form saat mode edit
+      // Dipanggil dari halaman lain (misal tabel daftar tim)
+      // ---------------------------------------------------
+      window.populateFormTim = function(data){
+        document.getElementById('tim-action').value = 'edit';           // Ganti mode jadi edit
+        document.getElementById('tim-id').value = data.id || '';        // Set ID tim
+        document.getElementById('namaTim').value = data.nama || '';     // Isi nama tim
+        document.getElementById('negara').value = data.negara || '';    // Isi negara
+        document.getElementById('tahunBerdiri').value = data.tahunBerdiri || ''; // Isi tahun berdiri
+      };
+    })();
+  </script>
+</body>
+</html>
