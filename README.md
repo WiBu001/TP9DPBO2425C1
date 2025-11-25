@@ -26,19 +26,30 @@ Fitur utama:
 │  
 ├─ /models # Model untuk mengakses database  
 │ ├─ DB.php  
+│ ├─ KontrakModel.php  
+│ ├─ KontrakModelTim.php  
+│ ├─ Tim.php  
+│ ├─ Pembalap.php  
 │ ├─ TabelPembalap.php  
 │ └─ TabelTim.php  
 │  
 ├─ /views # View untuk menampilkan data dan form  
 │ ├─ ViewPembalap.php  
 │ ├─ ViewTim.php  
-│ └─ template/  
-│ ├─ skin.html  
-│ └─ form.html  
+│ ├─ KontrakPresenter.php  
+│ └─ KontrakPresenterTim.php    
 │  
 ├─ /presenters # Presenter untuk menghubungkan Model & View  
+│ ├─ KontrakPresenter.php  
+│ ├─ KontrakPresenterTim.php  
 │ ├─ PresenterPembalap.php  
 │ └─ PresenterTim.php  
+│  
+├─ /template  
+│ ├─ form.html  
+│ ├─ formTim.html  
+│ ├─ skin.html  
+│ └─ skinTim.html  
 │  
 └─ index.php # Entry point utama  
 
